@@ -65,27 +65,29 @@ div.stButton > button:hover {
 # 3. LOAD MACHINE LEARNING MODEL
 # ---------------------------------
 
+import os
+
 @st.cache_resource
 def load_model():
 
-    return joblib.load("decision_tree_model.pkl")
+    model_path = os.path.join(
+        os.path.dirname(__file__),
+        "decision_tree_model.pkl"
+    )
+
+    return joblib.load(model_path)
 
 
 try:
-
     model = load_model()
 
 except Exception as e:
 
-    st.error(
-        "Unable to load the model. "
-        "Check whether decision_tree_model.pkl exists "
-        "and whether Scikit-Learn versions match."
-    )
+    st.error("MODEL LOADING ERROR")
+
+    st.exception(e)
 
     st.stop()
-
-
 # ---------------------------------
 # 4. LOAD DATASET INFORMATION
 # ---------------------------------
